@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>YASSO: The Ultimate Birthday Adventure</title>
+<meta name="claude:search" content="A 3D birthday adventure game with five sequential levels: walk, jump, collect crystals, solve puzzles and open great gates to reach a golden palace.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden><div class="card"><b id="lv"></b><div id="goal"></div><div id="cnt"></div><progress id="bar" max="5" value="0"></progress></div><button id="pause">وقفة</button></div>
+<div id="perf" dir="rtl" hidden></div><div id="say"></div><button id="prompt" hidden></button>
+<div id="touch" dir="ltr" hidden><div id="joy"><i></i></div><button id="use">تفاعل</button><button id="jump">نطّي</button></div>
+<div id="menu" class="screen"><h2>بنجهّز العالم…</h2></div><div id="fade" class="screen" hidden></div>
+<div id="boot" class="screen" style="z-index:9;background:#1d1620"><h2>بنحمّل اللعبة</h2><div id="pct" style="font-size:44px">0%</div><progress id="pb" max="100" value="0" style="width:220px"></progress><p id="step"></p><button id="retry" hidden onclick="location.reload()">جربي تاني</button></div>
+<script>
+(()=>{const L=[["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", 600000], ["audio.js", 1500], ["messages.js", 300], ["pg0.js", 487122], ["pg1.js", 487122], ["pg2.js", 487122], ["pg3.js", 487122], ["pg4.js", 487122], ["pg5.js", 487122], ["pg6.js", 487115], ["pm0.js", 260726], ["pm1.js", 260726], ["pm2.js", 260723], ["skin.js", 85312], ["hero.js", 100000], ["real.js", 8000], ["game.js", 25000]],total=L.reduce((a,x)=>a+x[1],0),$=i=>document.getElementById(i);let done=0,i=0,timer;
+window.bootSet=(p,t)=>{$('pct').textContent=Math.round(p)+'%';$('pb').value=p;if(t)$('step').textContent=t};
+window.bootFail=t=>{if(window.booted)return;$('boot').hidden=false;$('step').textContent=t;$('retry').hidden=false};
+addEventListener('error',e=>{if(e.message)bootFail('خطأ: '+e.message+' @ '+(e.filename||'').split('/').pop()+':'+e.lineno)});
+addEventListener('unhandledrejection',e=>bootFail('خطأ: '+(e.reason&&e.reason.message||e.reason)));
+function next(alt){if(i==L.length)return;const[u,size]=L[i],name=u.split('/').pop(),s=document.createElement('script');bootSet(done/total*90,'ملف '+(i+1)+' من '+L.length);
+ if(i==L.length-2){window.GIRL=(window.PG||[]).join('');window.MOVES=(window.PM||[]).join('')}
+ s.src=alt||u;const ok=()=>{clearTimeout(timer);done+=size;i++;if(i==L.length)bootSet(92,'بنجهّز الشخصية…');setTimeout(next,0)};
+ s.onload=ok;s.onerror=()=>{clearTimeout(timer);if(!alt&&name=='three.min.js')return next('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js');bootFail('ملف ما اتحملش: '+name)};
+ timer=setTimeout(()=>bootFail('التحميل بطيء أو واقف عند: '+name),45000);document.body.appendChild(s)}
+next()})();
+</script></body></html>

@@ -1,0 +1,18 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1620;color:#4a3a35;font:500 18px/1.4 Cairo,Tahoma,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:500 14px Cairo,Tahoma,sans-serif;color:#4a3a35;background:linear-gradient(#fffaf2,#f3ddd5);border:1px solid #c9a466;border-radius:30px;padding:11px 20px;cursor:pointer;margin:4px}
+h1,h2{font-family:Cairo,Tahoma,sans-serif;color:#f3dcaa;margin:6px;text-shadow:0 0 30px #d9a85c}h1{font-size:clamp(46px,14vw,110px)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:24px;background:#1d1620d9;color:#fbf4e9;overflow:auto;z-index:5}
+#fade{background:#140f18;z-index:7}
+#hud{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px}
+.card{background:#fffaf2e0;border:1px solid #c9a466;border-radius:14px;padding:8px 14px;max-width:64vw;font-size:16px}progress{width:100%;height:5px;accent-color:#b8924f}
+#say{position:fixed;top:24%;left:16px;right:16px;text-align:center;font:500 clamp(20px,5vw,32px) Cairo,Tahoma,sans-serif;color:#fff3d6;text-shadow:0 2px 14px #000;pointer-events:none;transition:opacity .8s}
+#prompt{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);white-space:nowrap}
+#joy{position:fixed;left:20px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border-radius:50%;background:#fff3;border:1px solid #fff8;touch-action:none}
+#joy i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fbf4e9d0;pointer-events:none}
+#use,#jump{position:fixed;right:16px;bottom:calc(30px + env(safe-area-inset-bottom,0px));touch-action:none}#use{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#menu.end{justify-content:flex-end;background:linear-gradient(transparent 35%,#1d1620e6 72%);font-size:16px}#menu.end h2{font-size:26px}
+#perf{position:fixed;bottom:2px;left:0;right:0;text-align:center;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+#menu.end{justify-content:safe flex-end}.letter{white-space:pre-line;max-width:28em;font-size:18px;line-height:1.9;margin:4px 0}
+#c{filter:contrast(1.08) saturate(1.08)}body::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px #0009}
